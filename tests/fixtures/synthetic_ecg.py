@@ -70,7 +70,7 @@ def generate_ecg_segment(
 
     t_r = 0.5 * fs  # first R peak ~0.5 s in
     for _ in range(n_beats):
-        r_idx = int(round(t_r))
+        r_idx = round(t_r)
         if r_idx >= n_samples - int(0.5 * fs):
             break
         r_peaks.append(r_idx)
@@ -133,13 +133,13 @@ def build_fixtures() -> dict[str, Fixture]:
     """Build a small deterministic fixture suite covering clean/noisy/edge cases."""
     fixtures: dict[str, Fixture] = {}
     cases = {
-        "clean_normal": dict(heart_rate_bpm=75.0, label="N", seed=101, noise_level=0.01),
-        "clean_abnormal": dict(heart_rate_bpm=90.0, label="A", seed=102, noise_level=0.01),
-        "noisy_normal": dict(heart_rate_bpm=70.0, label="N", seed=103, noise_level=0.04),
-        "noisy_abnormal": dict(heart_rate_bpm=100.0, label="A", seed=104, noise_level=0.04),
-        "short_signal": dict(heart_rate_bpm=60.0, label="N", seed=105, noise_level=0.01, duration=3.0),
-        "bradycardic": dict(heart_rate_bpm=45.0, label="N", seed=106, noise_level=0.02),
-        "tachycardic": dict(heart_rate_bpm=130.0, label="N", seed=107, noise_level=0.02),
+        "clean_normal": {"heart_rate_bpm": 75.0, "label": "N", "seed": 101, "noise_level": 0.01},
+        "clean_abnormal": {"heart_rate_bpm": 90.0, "label": "A", "seed": 102, "noise_level": 0.01},
+        "noisy_normal": {"heart_rate_bpm": 70.0, "label": "N", "seed": 103, "noise_level": 0.04},
+        "noisy_abnormal": {"heart_rate_bpm": 100.0, "label": "A", "seed": 104, "noise_level": 0.04},
+        "short_signal": {"heart_rate_bpm": 60.0, "label": "N", "seed": 105, "noise_level": 0.01, "duration": 3.0},
+        "bradycardic": {"heart_rate_bpm": 45.0, "label": "N", "seed": 106, "noise_level": 0.02},
+        "tachycardic": {"heart_rate_bpm": 130.0, "label": "N", "seed": 107, "noise_level": 0.02},
     }
     for name, params in cases.items():
         duration = params.pop("duration", 10.0)

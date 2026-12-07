@@ -30,8 +30,6 @@ from reference_solution.solution import (
     bandpass,
     classify_beats,
     detect_r_peaks,
-    estimate_heart_rate,
-    evaluate_all,
     evaluate_fixture,
     signal_quality,
 )
@@ -223,7 +221,7 @@ def _check_edge_cases() -> list[tuple[str, bool, str]]:
 def evaluate() -> dict[str, Any]:
     """Run all evaluator checks. Returns a report dict."""
     checks: list[tuple[str, bool, str]] = []
-    for name, fixture in FIXTURES.items():
+    for fixture in FIXTURES.values():
         checks.extend(_check_preprocessing(fixture))
         checks.extend(_check_signal_quality(fixture))
         checks.extend(_check_heart_rate(fixture))
