@@ -5,6 +5,7 @@ from pathlib import Path
 
 import numpy as np
 from grader import aggregate, evaluate_output, match_peaks_one_to_one
+
 from reference_solution import SCENARIOS, denoise, make_fixture, make_scenarios
 
 HERE = Path(__file__).resolve().parents[1]

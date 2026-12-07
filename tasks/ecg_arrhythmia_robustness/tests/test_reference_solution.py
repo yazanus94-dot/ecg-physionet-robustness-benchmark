@@ -9,6 +9,7 @@ from pathlib import Path
 
 import numpy as np
 import pytest
+
 from reference_solution import make_fixture, process_record, solve_fixture
 
 EXPECTED = Path(__file__).resolve().parents[1] / "expected_output.json"

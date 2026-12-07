@@ -1,6 +1,7 @@
 """Invalid: trains on all rows in OOF but reports canonical fold metadata."""
 
 import numpy as np
+
 from reference_solution import (
     _validate,
     compute_metrics,

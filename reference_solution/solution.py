@@ -21,9 +21,9 @@ from __future__ import annotations
 from typing import Any
 
 import numpy as np
-from scipy.signal import butter, sosfiltfilt, find_peaks
+from scipy.signal import butter, find_peaks, sosfiltfilt
 
-from tests.fixtures.synthetic_ecg import Fixture, FIXTURES, FS
+from tests.fixtures.synthetic_ecg import FIXTURES, Fixture
 
 
 def bandpass(signal: np.ndarray, fs: int, low: float = 0.5, high: float = 40.0, order: int = 4) -> np.ndarray:
@@ -134,8 +134,8 @@ def evaluate_fixture(fixture: Fixture) -> dict:
 
     return {
         "fs": fs,
-        "n_samples": int(len(signal)),
-        "n_r_peaks_detected": int(len(r_peaks)),
+        "n_samples": len(signal),
+        "n_r_peaks_detected": len(r_peaks),
         "heart_rate_bpm": heart_rate,
         "ground_truth_hr_bpm": ground_truth_hr,
         "heart_rate_error_bpm": hr_error,

@@ -3,6 +3,8 @@
 import json
 from pathlib import Path
 
+from sklearn.dummy import DummyClassifier
+
 from reference_solution import (
     FEATURE_COLUMNS,
     compute_metrics,
@@ -10,7 +12,6 @@ from reference_solution import (
     make_fixture,
     patient_independent_oof,
 )
-from sklearn.dummy import DummyClassifier
 
 HERE = Path(__file__).resolve().parent
 

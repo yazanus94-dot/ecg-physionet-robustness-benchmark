@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 
 from grader import aggregate, evaluate_output
+
 from reference_solution import SCENARIOS, denoise, make_fixture
 
 HERE = Path(__file__).resolve().parent

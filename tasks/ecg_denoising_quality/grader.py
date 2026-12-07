@@ -17,8 +17,9 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
-from reference_solution import make_fixture, make_scenarios
 from scipy.signal import find_peaks
+
+from reference_solution import make_fixture, make_scenarios
 
 HERE = Path(__file__).resolve().parent
 

@@ -1,6 +1,7 @@
 """Invalid: constant predictor."""
 
 import numpy as np
+
 from reference_solution import (
     _validate,
     compute_metrics,

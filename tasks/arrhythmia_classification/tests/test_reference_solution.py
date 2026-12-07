@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 import numpy as np
+
 from reference_solution import (
     FEATURE_COLUMNS,
     compute_metrics,

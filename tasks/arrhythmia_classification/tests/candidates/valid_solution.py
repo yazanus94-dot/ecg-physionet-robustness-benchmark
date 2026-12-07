@@ -1,15 +1,16 @@
 """A valid *alternative* candidate that should PASS the grader."""
 
 import numpy as np
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.impute import SimpleImputer
+from sklearn.pipeline import Pipeline
+
 from reference_solution import (
     FEATURE_COLUMNS,
     _validate,
     compute_metrics,
     expected_folds,
 )
-from sklearn.ensemble import RandomForestClassifier
-from sklearn.impute import SimpleImputer
-from sklearn.pipeline import Pipeline
 
 
 def fit_predict(train_features, train_labels, test_features):

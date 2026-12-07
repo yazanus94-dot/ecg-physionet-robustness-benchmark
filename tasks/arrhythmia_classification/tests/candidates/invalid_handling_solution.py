@@ -1,6 +1,7 @@
 """Invalid: no input validation, raises arbitrary exceptions."""
 
 import numpy as np
+
 from reference_solution import (
     compute_metrics,
     expected_folds,

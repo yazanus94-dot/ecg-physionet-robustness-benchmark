@@ -17,6 +17,8 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
+from sklearn.dummy import DummyClassifier
+
 from reference_solution import (
     CLASSES,
     FEATURE_COLUMNS,
@@ -25,7 +27,6 @@ from reference_solution import (
     expected_folds,
     make_fixture,
 )
-from sklearn.dummy import DummyClassifier
 
 HERE = Path(__file__).resolve().parent
 MIN_BALANCED_ACCURACY = 0.65

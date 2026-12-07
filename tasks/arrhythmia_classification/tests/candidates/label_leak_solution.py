@@ -1,6 +1,7 @@
 """Invalid: uses a label column if present in test features."""
 
 import numpy as np
+
 from reference_solution import (
     _validate,
     compute_metrics,

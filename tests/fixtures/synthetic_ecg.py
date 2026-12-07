@@ -24,13 +24,20 @@ FS = 360  # Hz, matches MIT-BIH sampling rate
 
 # Wave templates (centre [s relative to R], width [s], amplitude [mV])
 _P = (-0.20, 0.025, 0.15)
-_QRS_T = [(-0.04, 0.010, -0.12), (0.0, 0.012, 1.0), (0.04, 0.012, -0.20), (0.26, 0.050, 0.30)]
+_QRS_T = [
+    (-0.04, 0.010, -0.12),
+    (0.0, 0.012, 1.0),
+    (0.04, 0.012, -0.20),
+    (0.26, 0.050, 0.30),
+]
 
 BEAT_CLASS_NORMAL = "N"
 BEAT_CLASS_ABNORMAL = "A"
 
 
-def _add_wave(sig: np.ndarray, r_idx: int, mu: float, sd: float, amp: float, fs: int) -> None:
+def _add_wave(
+    sig: np.ndarray, r_idx: int, mu: float, sd: float, amp: float, fs: int
+) -> None:
     half = int(0.5 * fs)
     lo = max(0, r_idx - half)
     hi = min(len(sig), r_idx + half)
@@ -133,13 +140,49 @@ def build_fixtures() -> dict[str, Fixture]:
     """Build a small deterministic fixture suite covering clean/noisy/edge cases."""
     fixtures: dict[str, Fixture] = {}
     cases = {
-        "clean_normal": {"heart_rate_bpm": 75.0, "label": "N", "seed": 101, "noise_level": 0.01},
-        "clean_abnormal": {"heart_rate_bpm": 90.0, "label": "A", "seed": 102, "noise_level": 0.01},
-        "noisy_normal": {"heart_rate_bpm": 70.0, "label": "N", "seed": 103, "noise_level": 0.04},
-        "noisy_abnormal": {"heart_rate_bpm": 100.0, "label": "A", "seed": 104, "noise_level": 0.04},
-        "short_signal": {"heart_rate_bpm": 60.0, "label": "N", "seed": 105, "noise_level": 0.01, "duration": 3.0},
-        "bradycardic": {"heart_rate_bpm": 45.0, "label": "N", "seed": 106, "noise_level": 0.02},
-        "tachycardic": {"heart_rate_bpm": 130.0, "label": "N", "seed": 107, "noise_level": 0.02},
+        "clean_normal": {
+            "heart_rate_bpm": 75.0,
+            "label": "N",
+            "seed": 101,
+            "noise_level": 0.01,
+        },
+        "clean_abnormal": {
+            "heart_rate_bpm": 90.0,
+            "label": "A",
+            "seed": 102,
+            "noise_level": 0.01,
+        },
+        "noisy_normal": {
+            "heart_rate_bpm": 70.0,
+            "label": "N",
+            "seed": 103,
+            "noise_level": 0.04,
+        },
+        "noisy_abnormal": {
+            "heart_rate_bpm": 100.0,
+            "label": "A",
+            "seed": 104,
+            "noise_level": 0.04,
+        },
+        "short_signal": {
+            "heart_rate_bpm": 60.0,
+            "label": "N",
+            "seed": 105,
+            "noise_level": 0.01,
+            "duration": 3.0,
+        },
+        "bradycardic": {
+            "heart_rate_bpm": 45.0,
+            "label": "N",
+            "seed": 106,
+            "noise_level": 0.02,
+        },
+        "tachycardic": {
+            "heart_rate_bpm": 130.0,
+            "label": "N",
+            "seed": 107,
+            "noise_level": 0.02,
+        },
     }
     for name, params in cases.items():
         duration = params.pop("duration", 10.0)

@@ -2,6 +2,7 @@
 
 import numpy as np
 import pytest
+
 from reference_solution import (
     FEATURE_COLUMNS,
     fit_predict,
