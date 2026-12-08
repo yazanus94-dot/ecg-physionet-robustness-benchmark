@@ -52,7 +52,7 @@ def test_scoring_match_and_metrics():
 def test_scoring_hr_metrics():
     pairs = [(70.0, 72.0), (80.0, 76.0)]
     assert hr_mae_bpm(pairs) == 3.0
-    assert abs(hr_rmse_bpm(pairs) - (10 ** 0.5)) < 1e-12
+    assert abs(hr_rmse_bpm(pairs) - (10**0.5)) < 1e-12
 
 
 def test_expected_output_files_exist_and_are_json():
