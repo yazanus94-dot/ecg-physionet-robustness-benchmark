@@ -1,0 +1,9 @@
+{
+  "clean_normal": 75.0,
+  "clean_abnormal": 90.0,
+  "noisy_normal": 70.0,
+  "noisy_abnormal": 100.0,
+  "short_signal": 60.0,
+  "bradycardic": 45.0,
+  "tachycardic": 130.0
+}

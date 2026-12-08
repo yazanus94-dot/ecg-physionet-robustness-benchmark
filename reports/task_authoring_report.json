@@ -1,0 +1,56 @@
+{
+  "tasks": {
+    "task_01_signal_quality": {
+      "accuracy": 1.0,
+      "n": 7
+    },
+    "task_02_heart_rate": {
+      "hr_mae_bpm": 0.3737845597075408,
+      "n": 7
+    },
+    "task_03_beat_detection": {
+      "f1": 1.0,
+      "tp": 82,
+      "fp": 0,
+      "fn": 0
+    },
+    "task_04_artifact_robustness": {
+      "hr_mae_bpm": 0.6640298595700571,
+      "f1": 1.0,
+      "n": 2
+    }
+  },
+  "rubric": {
+    "task_01_signal_quality": {
+      "description": "Classify signal quality as acceptable or unacceptable.",
+      "metric": "accuracy",
+      "direction": "min",
+      "threshold": 0.85
+    },
+    "task_02_heart_rate": {
+      "description": "Estimate heart rate in bpm from ECG/PPG.",
+      "metric": "hr_mae_bpm",
+      "direction": "max",
+      "threshold": 8.0
+    },
+    "task_03_beat_detection": {
+      "description": "Detect R-peaks / systolic peaks within 100 ms tolerance.",
+      "metric": "f1",
+      "direction": "min",
+      "threshold": 0.8
+    },
+    "task_04_artifact_robustness": {
+      "description": "Maintain HR and beat-detection performance on noisy signals.",
+      "metric": "f1",
+      "direction": "min",
+      "threshold": 0.7
+    }
+  },
+  "passed": {
+    "task_01_signal_quality": true,
+    "task_02_heart_rate": true,
+    "task_03_beat_detection": true,
+    "task_04_artifact_robustness": true
+  },
+  "all_passed": true
+}

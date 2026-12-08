@@ -31,3 +31,6 @@ jobs:
 
       - name: Run ECG-ROBUST evaluator (exit status 0 = pass)
         run: python evaluator/evaluate.py
+
+      - name: Run biomedical task-authoring evaluator (exit status 0 = pass)
+        run: python evaluator/task_authoring.py

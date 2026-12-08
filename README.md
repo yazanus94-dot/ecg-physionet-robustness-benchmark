@@ -224,3 +224,28 @@ v1.0.0 â€” Verified Release
 --- 
 
 *This README was updated on 2026â€‘12â€‘08 to meet Phaseâ€¯3 requirements (bio, profile README, CI badge, 3â€‘command instructions, Results, Limitations, Reproducibility).*
+## Biomedical AI Task Authoring (Project B)
+
+This repository also demonstrates independent biomedical benchmark task authoring, separate from the ECG-ROBUST pipeline:
+
+- [`docs/TASK_SPEC.md`](docs/TASK_SPEC.md) — four-task specification.
+- [`docs/DATASET_CARD.md`](docs/DATASET_CARD.md) — synthetic ECG fixture provenance and limitations.
+- [`docs/EVALUATION_PROTOCOL.md`](docs/EVALUATION_PROTOCOL.md) — deterministic scoring and exit codes.
+- [`docs/METRIC_DEFINITIONS.md`](docs/METRIC_DEFINITIONS.md) — metric units and matching tolerance.
+- [`docs/TASK_AUTHORING.md`](docs/TASK_AUTHORING.md) — how to add a new task without changing the core evaluator.
+- `tasks/task_01_signal_quality/` — quality classification.
+- `tasks/task_02_heart_rate/` — heart-rate estimation.
+- `tasks/task_03_beat_detection/` — R-peak detection.
+- `tasks/task_04_artifact_robustness/` — noisy-signal robustness.
+- `evaluator/task_authoring.py` — unified deterministic task evaluator.
+- `evaluator/scoring.py` and `evaluator/rubric.py` — scoring primitives and thresholds.
+
+Run it with:
+
+```bash
+python evaluator/task_authoring.py
+```
+
+All four tasks pass their rubric on the committed synthetic fixtures. The evaluator writes `reports/task_authoring_report.json` and `.md`, and returns exit code `1` if any threshold fails.
+
+**Scope:** these are synthetic-fixture task-authoring demonstrations, not clinical validation.

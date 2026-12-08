@@ -21,6 +21,8 @@ jobs:
         run: python -m pytest -q tasks/ecg_arrhythmia_robustness/tests
       - name: Run the reference grader
         run: python tasks/ecg_arrhythmia_robustness/grader.py
+      - name: Run biomedical task-authoring evaluator
+        run: python evaluator/task_authoring.py
       - name: Run denoising benchmark tests and grader
         run: |
           python -m pytest -q tasks/ecg_denoising_quality/tests

@@ -149,3 +149,24 @@ def evaluate_fixture(fixture: Fixture) -> dict:
 def evaluate_all() -> dict[str, dict]:
     """Run the reference solution on every built-in fixture."""
     return {name: evaluate_fixture(fx) for name, fx in FIXTURES.items()}
+
+
+def quality_ok(signal: np.ndarray, fs: int) -> dict[str, Any]:
+    """Deterministic quality decision for the signal-quality task.
+
+    Uses a flat-lead check and a high-frequency (>40 Hz) residual-energy
+    threshold. The threshold is a benchmark convention for the synthetic
+    fixtures, not a clinical quality standard.
+    """
+    x = np.asarray(signal, dtype=float)
+    peak_to_peak = float(np.max(x) - np.min(x))
+    flat = peak_to_peak < 0.05
+    nyq = 0.5 * fs
+    sos = butter(4, 40.0 / nyq, btype="lowpass", output="sos")
+    residual = x - sosfiltfilt(sos, x)
+    hf_noise = float(np.std(residual))
+    return {
+        "quality_ok": bool((not flat) and hf_noise < 0.02),
+        "flat_lead": bool(flat),
+        "hf_noise_std": hf_noise,
+    }

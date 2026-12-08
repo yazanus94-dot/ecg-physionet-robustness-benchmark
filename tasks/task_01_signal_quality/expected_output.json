@@ -1,0 +1,9 @@
+{
+  "clean_normal": true,
+  "clean_abnormal": true,
+  "noisy_normal": false,
+  "noisy_abnormal": false,
+  "short_signal": true,
+  "bradycardic": true,
+  "tachycardic": true
+}
